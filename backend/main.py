@@ -17,6 +17,7 @@ app = FastAPI(title="VoteWise API")
 # CORS configuration
 origins = [
     "http://localhost:5173",
+    "https://vote-wise-manas.vercel.app",
     os.getenv("FRONTEND_URL", "")
 ]
 origins = [o for o in origins if o]
