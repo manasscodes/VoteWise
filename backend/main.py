@@ -14,18 +14,10 @@ load_dotenv(Path(__file__).parent / ".env")
 
 app = FastAPI(title="VoteWise API")
 
-# CORS configuration
-origins = [
-    "http://localhost:5173",
-    "https://vote-wise-manas.vercel.app",
-    os.getenv("FRONTEND_URL", "")
-]
-origins = [o for o in origins if o]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
